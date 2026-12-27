@@ -55,8 +55,6 @@ img{transition:none}
 <button id="btn">🔊 Sonido</button>
 <div id="menu"><div id="panel"><h2>Elige el sonido</h2><div id="lista"></div>
 <div id="vozbox"><label class="t" for="frase">Lo que quieres que diga después del latigazo:</label><input id="frase" type="text" maxlength="80" placeholder="Escribe aquí la frase"><label id="chk"><input id="conlat" type="checkbox"> Con latigazo</label><button id="guardar">Guardar y probar</button></div>
-<button id="probarvib" class="op">📳 Probar vibración</button>
-<div id="vibres" style="color:#ffe3a8;line-height:1.4;padding:4px 2px"></div>
 </div></div>
 <div id="start"><h1>Miguel</h1><button id="go">Empezar</button><p>Después, agita el móvil. En iPhone te pedirá permiso para usar el movimiento. Si no responde, toca la imagen.</p><div id="aviso"></div></div>
 <script>
@@ -195,10 +193,6 @@ document.getElementById('guardar').onclick=()=>{
   try{localStorage.setItem('frase',frase);localStorage.setItem('conlat',conLat?'1':'0')}catch(e){}
   menu.classList.remove('open');
   hit();
-};
-document.getElementById('probarvib').onclick=()=>{
-  const r=vibrar(),o=document.getElementById('vibres');
-  o.textContent=(r===null)?'Este navegador no permite vibrar (en iPhone/Safari no vibra nunca).':(r?'Vibración enviada. Si no notas nada, activa la vibración en los ajustes del móvil y quita el modo silencio o ahorro de batería.':'El navegador ha bloqueado la vibración.');
 };
 document.getElementById('btn').onclick=()=>{pintar();menu.classList.add('open')};
 menu.onclick=e=>{if(e.target===menu)menu.classList.remove('open')};
